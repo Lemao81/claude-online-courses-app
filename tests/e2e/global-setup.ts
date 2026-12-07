@@ -50,7 +50,7 @@ async function startDevServer(): Promise<ChildProcess> {
   const devServer = spawn(
     process.execPath,
     ['node_modules/vite/bin/vite.js', 'dev', '--port', String(e2ePort), '--strictPort'],
-    { env: process.env, stdio: ['ignore', 'ignore', 'inherit'] },
+    { env: { ...process.env, E2E: '1' }, stdio: ['ignore', 'ignore', 'inherit'] },
   )
 
   try {
