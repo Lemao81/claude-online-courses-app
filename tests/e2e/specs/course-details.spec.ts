@@ -9,13 +9,14 @@ test('saved details', async ({ page, database }) => {
   const course = await insertCourse(database, { authorId, title: 'Rust Basics' })
 
   await page.goto(`/editcourse/${course.id}`)
+  const savedTitle = page.getByRole('heading', { level: 1, name: 'Rust in Depth' })
 
   await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Rust in Depth')
   await page.getByRole('textbox', { name: 'Subtitle' }).fill('Ownership and borrowing')
   await page.getByRole('textbox', { name: 'Price' }).fill('19.99')
   await page.getByRole('textbox', { name: 'Price' }).press('Enter')
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Rust in Depth' })).toBeVisible()
+  await expect(savedTitle).toBeVisible()
 
   await page.reload()
   await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue(

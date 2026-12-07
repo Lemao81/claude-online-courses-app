@@ -7,6 +7,7 @@
 - When an element has no accessible name, add a `data-testid` to the production component and use `getByTestId`; that is the only production change a test may bring.
 - Keep `test()` titles to a few words naming the main thing, not action→result sentences.
 - Act and assert through the page, and reload to prove a change was saved. Server calls, database rows, stored files and network stubs stay out of the test body.
+- When the page shows no saved state after a change (auto-save, optimistic update), wait for proof that the server has it: an element rendered from server data, or `page.reload()` inside `expect(async () => …).toPass()` until the saved state shows. Name a locator a test waits on for what it proves (`savedTitle`).
 - Arrange preconditions the UI can't create, or would make slow, with the project's data factories run against the suite's database.
 - Take each incidental value (one the test needs but doesn't check, such as a model name or an API key) from one shared constant beside the fake or fixture that serves it, so changing it is a one-line edit; a test writes a value literally only when it checks that value.
 - Tests run serially on one worker against one database, emptied before each test.
