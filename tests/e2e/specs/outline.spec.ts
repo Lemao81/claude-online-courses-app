@@ -1,8 +1,23 @@
+import type { Locator, Page } from '@playwright/test'
 import { insertChapter, insertCourse, insertLesson, insertUser } from '@/test/factories'
 import { e2eUserId, e2eUsers } from '../e2e-users'
 import { expect, test } from '../fixtures'
 
 test.use({ storageState: e2eUsers.author.session })
+
+async function drag(page: Page, source: Locator, target: Locator): Promise<void> {
+  await target.scrollIntoViewIfNeeded()
+  const from = await source.boundingBox()
+  const to = await target.boundingBox()
+  if (!from || !to) {
+    throw new Error('Drag source or target is not visible')
+  }
+
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 20 })
+  await page.mouse.up()
+}
 
 test('add to both zones', async ({ page, database }) => {
   const authorId = await insertUser(database, e2eUserId('author'))
@@ -107,4 +122,78 @@ test('remove chapter', async ({ page, database }) => {
     - heading "Chapters"
     - button "Add chapter"
   `)
+})
+
+test('drag course-level lessons', async ({ page, database }) => {
+  const authorId = await insertUser(database, e2eUserId('author'))
+  const course = await insertCourse(database, { authorId })
+  await insertLesson(database, { courseId: course.id, title: 'Intro', position: 0 })
+  await insertLesson(database, { courseId: course.id, title: 'Setup', position: 1 })
+  await insertLesson(database, { courseId: course.id, title: 'Recap', position: 2 })
+
+  await page.goto(`/editcourse/${course.id}`)
+
+  await drag(
+    page,
+    page.getByRole('button', { name: 'Reorder Recap' }),
+    page.getByRole('button', { name: 'Reorder Intro' }),
+  )
+
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Recap"
+      - button "Reorder Intro"
+      - button "Reorder Setup"
+    `)
+  }).toPass()
+})
+
+test('drag chapters', async ({ page, database }) => {
+  const authorId = await insertUser(database, e2eUserId('author'))
+  const course = await insertCourse(database, { authorId })
+  await insertChapter(database, { courseId: course.id, title: 'Basics', position: 0 })
+  await insertChapter(database, { courseId: course.id, title: 'Advanced', position: 1 })
+
+  await page.goto(`/editcourse/${course.id}`)
+
+  await drag(
+    page,
+    page.getByRole('button', { name: 'Reorder Advanced' }),
+    page.getByRole('button', { name: 'Reorder Basics' }),
+  )
+
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Advanced"
+      - button "Reorder Basics"
+    `)
+  }).toPass()
+})
+
+test('drag lessons in a chapter', async ({ page, database }) => {
+  const authorId = await insertUser(database, e2eUserId('author'))
+  const course = await insertCourse(database, { authorId })
+  const chapter = await insertChapter(database, { courseId: course.id, title: 'Basics' })
+  const lesson = { courseId: course.id, chapterId: chapter.id }
+  await insertLesson(database, { ...lesson, title: 'Variables', position: 0 })
+  await insertLesson(database, { ...lesson, title: 'Loops', position: 1 })
+
+  await page.goto(`/editcourse/${course.id}`)
+
+  await drag(
+    page,
+    page.getByRole('button', { name: 'Reorder Loops' }),
+    page.getByRole('button', { name: 'Reorder Variables' }),
+  )
+
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Basics"
+      - button "Reorder Loops"
+      - button "Reorder Variables"
+    `)
+  }).toPass()
 })
