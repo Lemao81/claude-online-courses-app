@@ -19,6 +19,11 @@ async function drag(page: Page, source: Locator, target: Locator): Promise<void>
   await page.mouse.up()
 }
 
+async function move(page: Page, lesson: string, target: string): Promise<void> {
+  await page.getByRole('button', { name: `Move ${lesson} to…` }).click()
+  await page.getByRole('menuitem', { name: target }).click()
+}
+
 test('add to both zones', async ({ page, database }) => {
   const authorId = await insertUser(database, e2eUserId('author'))
   const course = await insertCourse(database, { authorId })
@@ -194,6 +199,69 @@ test('drag lessons in a chapter', async ({ page, database }) => {
       - button "Reorder Basics"
       - button "Reorder Loops"
       - button "Reorder Variables"
+    `)
+  }).toPass()
+})
+
+test('move menu', async ({ page, database }) => {
+  const authorId = await insertUser(database, e2eUserId('author'))
+  const course = await insertCourse(database, { authorId })
+  await insertLesson(database, { courseId: course.id, title: 'Intro', position: 0 })
+  await insertLesson(database, { courseId: course.id, title: 'Setup', position: 1 })
+  const basics = await insertChapter(database, {
+    courseId: course.id,
+    title: 'Basics',
+    position: 0,
+  })
+
+  await insertLesson(database, { courseId: course.id, chapterId: basics.id, title: 'Variables' })
+  const advanced = await insertChapter(database, {
+    courseId: course.id,
+    title: 'Advanced',
+    position: 1,
+  })
+
+  await insertLesson(database, { courseId: course.id, chapterId: advanced.id, title: 'Loops' })
+
+  await page.goto(`/editcourse/${course.id}`)
+
+  await move(page, 'Intro', 'Chapter 1: Basics')
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Setup"
+      - button "Reorder Basics"
+      - button "Reorder Variables"
+      - button "Reorder Intro"
+      - button "Reorder Advanced"
+      - button "Reorder Loops"
+    `)
+  }).toPass()
+
+  await move(page, 'Intro', 'Chapter 2: Advanced')
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Setup"
+      - button "Reorder Basics"
+      - button "Reorder Variables"
+      - button "Reorder Advanced"
+      - button "Reorder Loops"
+      - button "Reorder Intro"
+    `)
+  }).toPass()
+
+  await move(page, 'Intro', 'Course-level lessons')
+  await expect(async () => {
+    await page.reload()
+    await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+      - button "Reorder Setup"
+      - button "Reorder Intro"
+      - heading "Chapters"
+      - button "Reorder Basics"
+      - button "Reorder Variables"
+      - button "Reorder Advanced"
+      - button "Reorder Loops"
     `)
   }).toPass()
 })

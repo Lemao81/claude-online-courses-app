@@ -24,7 +24,7 @@ Spec: [spec.md](spec.md)
 
 - [x] 4.1 Add the lesson and chapter add, rename and delete specs
 - [x] 4.2 Add the drag reordering specs
-- [ ] 4.3 Add the move menu specs
+- [x] 4.3 Add the move menu specs
 
 ## [05 Video upload](issues/05-video-upload.md)
 

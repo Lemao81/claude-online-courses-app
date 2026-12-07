@@ -4,14 +4,14 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Adding a course-level lesson, a chapter and a lesson inside a chapter shows each in the right place after a reload.
 - [x] Course-level lessons are shown before chapters.
 - [x] Renaming a lesson and a chapter in place is kept after a reload.
 - [x] Deleting a lesson and a chapter asks for confirmation and removes them after a reload.
 - [x] Dragging reorders course-level lessons, chapters, and lessons within a chapter, each order kept after a reload.
-- [ ] The move menu moves a lesson from the course level into a chapter, between chapters and back, kept after a reload.
+- [x] The move menu moves a lesson from the course level into a chapter, between chapters and back, kept after a reload.
 - [x] Drag-and-drop is driven by real pointer movements; `data-testid` is added only where a drag handle or target has no accessible name.
 
 ## Steps
