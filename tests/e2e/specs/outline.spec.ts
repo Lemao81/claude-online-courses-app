@@ -143,11 +143,9 @@ test('drag course-level lessons', async ({ page, database }) => {
 
   await page.goto(`/editcourse/${course.id}`)
 
-  await drag(
-    page,
-    page.getByRole('button', { name: 'Reorder Recap' }),
-    page.getByRole('button', { name: 'Reorder Intro' }),
-  )
+  const recap = page.getByRole('button', { name: 'Reorder Recap' })
+  const intro = page.getByRole('button', { name: 'Reorder Intro' })
+  await drag(page, recap, intro)
 
   await expect(async () => {
     await page.reload()
@@ -167,11 +165,9 @@ test('drag chapters', async ({ page, database }) => {
 
   await page.goto(`/editcourse/${course.id}`)
 
-  await drag(
-    page,
-    page.getByRole('button', { name: 'Reorder Advanced' }),
-    page.getByRole('button', { name: 'Reorder Basics' }),
-  )
+  const advanced = page.getByRole('button', { name: 'Reorder Advanced' })
+  const basics = page.getByRole('button', { name: 'Reorder Basics' })
+  await drag(page, advanced, basics)
 
   await expect(async () => {
     await page.reload()
@@ -192,11 +188,9 @@ test('drag lessons in a chapter', async ({ page, database }) => {
 
   await page.goto(`/editcourse/${course.id}`)
 
-  await drag(
-    page,
-    page.getByRole('button', { name: 'Reorder Loops' }),
-    page.getByRole('button', { name: 'Reorder Variables' }),
-  )
+  const loops = page.getByRole('button', { name: 'Reorder Loops' })
+  const variables = page.getByRole('button', { name: 'Reorder Variables' })
+  await drag(page, loops, variables)
 
   await expect(async () => {
     await page.reload()
