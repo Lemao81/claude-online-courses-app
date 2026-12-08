@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md)
 ## [05 Video upload](issues/05-video-upload.md)
 
 - [x] 5.1 Add the WebM fixture and the multi-file upload specs
-- [ ] 5.2 Add the chapter upload, file filtering and video replacement specs
+- [x] 5.2 Add the chapter upload, file filtering and video replacement specs
 
 ## [06 Lifecycle](issues/06-lifecycle.md)
 

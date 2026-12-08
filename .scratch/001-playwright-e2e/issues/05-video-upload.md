@@ -4,15 +4,15 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] A tiny WebM (VP8) clip is committed as an e2e fixture.
 - [x] Uploading several videos at the course level creates one lesson per file, named after the file, with its duration shown, also after a reload.
-- [ ] Uploading into a chapter creates the lessons inside that chapter.
-- [ ] Non-video files are ignored by the drop zone.
+- [x] Uploading into a chapter creates the lessons inside that chapter.
+- [x] Non-video files are ignored by the drop zone.
 - [x] A picked file can be removed before uploading and is not uploaded.
 - [x] A success message states how many videos were uploaded.
-- [ ] Replacing a lesson's video keeps the lesson and shows the new video.
+- [x] Replacing a lesson's video keeps the lesson and shows the new video.
 
 ## Steps
 
