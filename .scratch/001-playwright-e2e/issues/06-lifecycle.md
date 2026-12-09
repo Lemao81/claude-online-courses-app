@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] The readiness checklist lists what is missing for an empty course and for a course with a lesson without a video.
-- [ ] Publishing is unavailable while the course is not ready.
-- [ ] A ready course (arranged through factories) can be published and shows published in the header, also after a reload.
+- [x] The readiness checklist lists what is missing for an empty course and for a course with a lesson without a video.
+- [x] Publishing is unavailable while the course is not ready.
+- [x] A ready course (arranged through factories) can be published and shows published in the header, also after a reload.
 - [ ] A published course can return to draft.
 - [ ] Archiving asks for confirmation; afterwards the editor shows the course read-only with no editing controls.
 - [ ] The header shows draft, published and archived as the status changes.

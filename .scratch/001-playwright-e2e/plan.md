@@ -33,5 +33,5 @@ Spec: [spec.md](spec.md)
 
 ## [06 Lifecycle](issues/06-lifecycle.md)
 
-- [ ] 6.1 Add the readiness and publish specs
+- [x] 6.1 Add the readiness and publish specs
 - [ ] 6.2 Add the unpublish, archive and read-only editor specs
