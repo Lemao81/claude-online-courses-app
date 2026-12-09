@@ -14,3 +14,4 @@
 - Tests run serially on one worker against one database, emptied before each test.
 - Commit file fixtures under `tests/e2e/files/`, apart from the test fixtures, reusing the project's existing sample or seed files where one fits.
 - Keep the trace of every failing test (`trace: 'retain-on-failure'`).
+- Report every server error a run prints, a passing run's included: read the result at the end of the output and search the full, unfiltered output for errors.

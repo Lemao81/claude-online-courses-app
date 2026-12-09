@@ -2,7 +2,9 @@ import { type ChildProcess, spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { setTimeout } from 'node:timers/promises'
 import { clerkSetup } from '@clerk/testing/playwright'
+import { PgBoss } from 'pg-boss'
 import { imageBucket, videoBucket } from '@/constants'
+import { assetDeleteQueue } from '@/server/jobs/queues'
 import { startTestContainers } from '@/test/containers'
 import {
   devServerPollIntervalMs,
@@ -42,6 +44,17 @@ async function waitForDevServer(devServer: ChildProcess): Promise<void> {
   throw new Error(`The e2e dev server did not respond at ${e2eBaseUrl}`)
 }
 
+async function installJobQueue(connectionString: string): Promise<void> {
+  const boss = new PgBoss({ connectionString, supervise: false, schedule: false })
+
+  await boss.start()
+  try {
+    await boss.createQueue(assetDeleteQueue)
+  } finally {
+    await boss.stop()
+  }
+}
+
 async function startDevServer(): Promise<ChildProcess> {
   if (await fetch(e2eBaseUrl).catch(() => null)) {
     throw new Error(`Port ${e2ePort} is already in use; stop whatever serves ${e2eBaseUrl}`)
@@ -74,7 +87,11 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   try {
     const { ensureBucket } = await import('@/server/storage/operations')
 
-    await Promise.all([ensureBucket(imageBucket), ensureBucket(videoBucket)])
+    await Promise.all([
+      ensureBucket(imageBucket),
+      ensureBucket(videoBucket),
+      installJobQueue(containers.env.DATABASE_URL),
+    ])
 
     const devServer = await startDevServer()
 
