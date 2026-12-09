@@ -75,12 +75,7 @@ test('publish', async ({ page, database }) => {
 
 test('unpublish', async ({ page, database }) => {
   const authorId = await insertUser(database, e2eUserId('author'))
-  const course = await insertCourse(database, {
-    authorId,
-    status: 'published',
-    publishedAt: new Date(),
-  })
-
+  const course = await insertCourse(database, { authorId, status: 'published' })
   const video = await insertAsset(database, { ownerId: authorId, status: 'ready' })
   await insertLesson(database, { courseId: course.id, title: 'Intro', videoAssetId: video.id })
 

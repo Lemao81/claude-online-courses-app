@@ -29,6 +29,7 @@ export async function insertCourse(database: Database, values: CourseValues = {}
       subtitle: 'Subtitle',
       description: '',
       authorId: values.authorId ?? (await insertUser(database)),
+      ...(values.status === 'published' && { publishedAt: new Date() }),
       ...values,
     })
     .returning()
