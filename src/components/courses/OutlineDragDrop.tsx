@@ -24,28 +24,36 @@ export default function OutlineDragDrop({
   const router = useRouter()
   const saveLessonOrders = useSaveLessonOrders(onOutlineChange)
   const dragStartOutline = useRef<CourseOutline | null>(null)
+  const dragOutline = useRef<CourseOutline | null>(null)
 
   function handleDragStart(): void {
     dragStartOutline.current = outline
+    dragOutline.current = outline
   }
 
   function handleDragOver(event: DragOverEvent): void {
-    if (event.operation.source?.type !== lessonDragType) {
+    const current = dragOutline.current
+    if (event.operation.source?.type !== lessonDragType || !current) {
       return
     }
 
-    onOutlineChange((current) => {
-      const groups = toLessonGroups(current)
-      const moved = move(groups, event)
+    const groups = toLessonGroups(current)
+    const moved = move(groups, event)
+    if (moved === groups) {
+      return
+    }
 
-      return moved === groups ? current : setLessonGroups(current, moved)
-    })
+    const next = setLessonGroups(current, moved)
+    dragOutline.current = next
+    onOutlineChange(next)
   }
 
   async function handleDragEnd({ canceled, operation }: DragEndEvent): Promise<void> {
     const initialOutline = dragStartOutline.current
+    const finalOutline = dragOutline.current
     dragStartOutline.current = null
-    if (!initialOutline) {
+    dragOutline.current = null
+    if (!initialOutline || !finalOutline) {
       return
     }
 
@@ -59,7 +67,7 @@ export default function OutlineDragDrop({
     if (source?.type === chapterDragType && isSortable(source)) {
       await saveChapterOrder(initialOutline, source.initialIndex, source.index)
     } else if (source?.type === lessonDragType) {
-      await saveLessonOrders(initialOutline, outline)
+      await saveLessonOrders(initialOutline, finalOutline)
     }
   }
 
