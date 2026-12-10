@@ -1,0 +1,22 @@
+name: Set up project
+description: Install pnpm and Node at the versions package.json names, install dependencies and generate the route tree
+
+runs:
+  using: composite
+  steps:
+    - name: Install pnpm
+      uses: pnpm/action-setup@v6.1.1
+
+    - name: Install Node
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version-file: package.json
+        cache: pnpm
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Generate route tree
+      shell: bash
+      run: pnpm generate-routes
