@@ -3,6 +3,7 @@ import { e2eBaseUrl } from './tests/e2e/e2e-constants'
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  outputDir: 'test-results/local',
   globalSetup: './tests/e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
