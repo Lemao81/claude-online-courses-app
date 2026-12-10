@@ -46,6 +46,7 @@ This file is shared across projects: a rule naming a technology applies only whe
 - Writing Playwright tests → read `docs/references/playwright-tests.md` first.
 - Running Maestro E2E flows or diagnosing a failed run → read `docs/references/maestro-e2e.md` first.
 - Working with shadcn/ui → read `docs/references/shadcn.md` first.
+- Writing or changing a GitHub Actions workflow or action → read `docs/references/github-actions.md` first.
 - Adding or changing an API endpoint → read `docs/references/api-endpoints.md` first.
 - Starting a feature or writing its issues and plan → read `docs/references/feature-start-issue-tracker.md` first.
 - Exploring code or naming a domain concept → read `docs/agents/domain.md` first.
