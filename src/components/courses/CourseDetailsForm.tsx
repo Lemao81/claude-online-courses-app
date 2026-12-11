@@ -59,6 +59,7 @@ export default function CourseDetailsForm({
                 <Field.RequiredIndicator />
               </Field.Label>
               <Input
+                variant="filled"
                 name={field.name}
                 value={field.state.value}
                 onBlur={field.handleBlur}
@@ -83,6 +84,7 @@ export default function CourseDetailsForm({
                 <Field.RequiredIndicator />
               </Field.Label>
               <Input
+                variant="filled"
                 name={field.name}
                 value={field.state.value}
                 onBlur={field.handleBlur}
@@ -104,6 +106,7 @@ export default function CourseDetailsForm({
             <Field.Root>
               <Field.Label>Description</Field.Label>
               <Textarea
+                variant="filled"
                 name={field.name}
                 rows={4}
                 value={field.state.value}
@@ -125,6 +128,7 @@ export default function CourseDetailsForm({
               <Field.Label>Price</Field.Label>
               <InputGroup startElement="$">
                 <Input
+                  variant="filled"
                   name={field.name}
                   inputMode="decimal"
                   value={field.state.value}

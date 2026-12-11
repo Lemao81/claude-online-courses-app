@@ -4,9 +4,7 @@ export const iconTileRecipe = defineRecipe({
   base: {
     display: 'grid',
     placeItems: 'center',
-    borderWidth: '1px',
-    borderColor: 'border',
-    bg: 'bg.subtle',
+    bg: 'bg.emphasized',
     color: 'accent.fg',
   },
   variants: {

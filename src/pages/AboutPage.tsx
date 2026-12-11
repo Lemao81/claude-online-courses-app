@@ -4,10 +4,17 @@ export default function AboutPage(): React.JSX.Element {
   return (
     <Box px="4" py="12">
       <Box as="section" layerStyle="surfacePanel" rounded="card" p={{ base: '6', sm: '8' }}>
-        <Text textStyle="kicker" mb="2">
+        <Text textStyle="kicker" mb="4">
           About
         </Text>
-        <Heading as="h1" mb="3" fontSize={{ base: '4xl', sm: '5xl' }} fontWeight="bold" color="fg">
+        <Heading
+          as="h1"
+          mb="6"
+          fontSize={{ base: '4xl', sm: '5xl' }}
+          lineHeight="1.15"
+          fontWeight="light"
+          color="fg"
+        >
           Learn at your own pace.
         </Heading>
         <Text m="0" maxW="3xl" fontSize="md" lineHeight="2rem" color="fg.muted">

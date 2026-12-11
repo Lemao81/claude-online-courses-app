@@ -16,9 +16,11 @@ export default function CourseTitle({ course }: CourseTitleProps): React.JSX.Ele
 
   return (
     <Stack gap="1" minW="0" opacity={course.status === 'archived' ? '0.6' : undefined}>
-      <Flex align="center" gap="2" minW="0">
+      <Flex align="center" gap="3" minW="0" mb="1.5">
         <Text textStyle="title">{course.title}</Text>
-        <Badge variant={course.status}>{course.status}</Badge>
+        <Badge variant={course.status} position="relative" top="-0.5">
+          {course.status}
+        </Badge>
       </Flex>
       <Text textStyle="subtitle">{course.subtitle}</Text>
       <Text textStyle="meta">{meta}</Text>

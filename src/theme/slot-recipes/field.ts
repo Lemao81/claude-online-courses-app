@@ -14,8 +14,9 @@ export const fieldSlotRecipe = defineSlotRecipe({
   base: {
     label: {
       mb: '2',
+      fontSize: 'sm',
       fontWeight: 'semibold',
-      color: 'fg',
+      color: 'fg.muted',
     },
     requiredIndicator: {
       color: 'accent.fg',

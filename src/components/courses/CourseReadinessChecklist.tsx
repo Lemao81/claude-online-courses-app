@@ -34,6 +34,8 @@ export default function CourseReadinessChecklist({
       aria-labelledby={`${readinessChecklistId}-heading`}
       gap="3"
       layerStyle="card"
+      borderWidth="1px"
+      borderColor="border.error"
     >
       <Flex align="center" gap="2" color="fg.error">
         <LuTriangleAlert aria-hidden="true" />

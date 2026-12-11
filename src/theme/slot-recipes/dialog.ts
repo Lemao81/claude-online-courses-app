@@ -15,26 +15,25 @@ export const dialogSlotRecipe = defineSlotRecipe({
   ],
   base: {
     backdrop: {
-      bg: 'bg',
-      backdropFilter: 'blur(3px)',
+      bg: 'blackAlpha.500',
     },
     content: {
       w: 'calc(100% - 2rem)',
       rounded: 'panel',
-      borderWidth: '1px',
-      borderColor: 'border',
       bg: 'bg.panel',
       color: 'fg',
-      boxShadow: 'card',
+      boxShadow: 'overlay',
     },
     title: {
-      fontSize: 'md',
-      fontWeight: 'bold',
+      fontFamily: 'heading',
+      fontSize: 'xl',
+      fontWeight: 'medium',
+      letterSpacing: '0.0075em',
       color: 'fg',
     },
     description: {
       fontSize: 'sm',
-      color: 'fg',
+      color: 'fg.muted',
     },
   },
 })

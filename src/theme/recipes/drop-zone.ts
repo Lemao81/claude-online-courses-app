@@ -6,7 +6,7 @@ export const dropZoneRecipe = defineRecipe({
     rounded: 'control',
     borderWidth: '1px',
     borderStyle: 'dashed',
-    borderColor: 'border',
+    borderColor: 'border.emphasized',
     bg: 'bg.subtle',
     px: '1.25rem',
     py: '1.1rem',

@@ -86,7 +86,7 @@ export default function CourseThumbnail({
       <Flex justify="flex-start">
         <Button
           type="button"
-          variant="chip"
+          variant="tonal"
           loading={isUploading}
           onClick={() => inputRef.current?.click()}
         >

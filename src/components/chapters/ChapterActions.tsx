@@ -39,13 +39,13 @@ export default function ChapterActions({
   return (
     <Flex gap="2">
       <Tooltip content="Edit" showArrow>
-        <Button variant="chipIcon" aria-label="Edit chapter" onClick={onEdit}>
+        <Button variant="tonalIcon" aria-label="Edit chapter" onClick={onEdit}>
           <LuPencil aria-hidden="true" />
         </Button>
       </Tooltip>
       <Tooltip content="Remove" showArrow>
         <Button
-          variant="chipIcon"
+          variant="tonalIcon"
           aria-label="Remove chapter"
           onClick={() => setIsRemoveOpen(true)}
         >

@@ -42,7 +42,7 @@ export default function NewCourseDialog(): React.JSX.Element {
   return (
     <Dialog.Root open={open} onOpenChange={(d) => handleOpenChange(d.open)} placement="center">
       <Dialog.Trigger asChild>
-        <Button type="button" variant="chip">
+        <Button type="button" variant="tonal">
           <LuPlus aria-hidden="true" />
           Create Course
         </Button>

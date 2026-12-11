@@ -31,7 +31,7 @@ export default function ColorModeButton(): React.JSX.Element {
       <IconButton
         type="button"
         onClick={toggleColorMode}
-        variant="chipRound"
+        variant="tonalIcon"
         aria-label="Toggle color mode"
         size="sm"
       >

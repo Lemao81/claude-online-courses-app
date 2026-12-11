@@ -21,7 +21,9 @@ export default function ChapterTitle({
 
   return (
     <Stack gap="1" minW="0">
-      <Text textStyle="title">{chapter.title}</Text>
+      <Text textStyle="title" fontSize="lg">
+        {chapter.title}
+      </Text>
       {chapter.description.length > 0 && <Text textStyle="subtitle">{chapter.description}</Text>}
       <Text textStyle="meta">{meta}</Text>
     </Stack>

@@ -7,7 +7,14 @@ export const textareaRecipe = defineRecipe({
       field: {
         ...controlStyles,
         minH: '7rem',
-        py: '0.8rem',
+        py: '0.625rem',
+        resize: 'vertical',
+      },
+      filled: {
+        ...controlStyles,
+        bg: 'bg.field',
+        minH: '7rem',
+        py: '0.625rem',
         resize: 'vertical',
       },
     },

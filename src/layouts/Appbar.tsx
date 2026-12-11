@@ -15,10 +15,9 @@ export default function Appbar(): React.JSX.Element {
       top="0"
       zIndex="50"
       borderBottomWidth="1px"
-      borderColor="border"
-      bg="bg.subtle"
+      borderColor="border.muted"
+      bg="bg.panel"
       px="4"
-      backdropFilter="blur(16px)"
     >
       <Flex
         layerStyle="container"

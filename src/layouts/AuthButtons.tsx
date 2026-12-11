@@ -9,7 +9,7 @@ export default function AuthButtons(): React.JSX.Element {
       </Show>
       <Show when="signed-out">
         <SignInButton mode="modal">
-          <Button type="button" variant="chip">
+          <Button type="button" variant="tonal">
             Sign in
           </Button>
         </SignInButton>

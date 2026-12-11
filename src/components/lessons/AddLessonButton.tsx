@@ -43,7 +43,7 @@ export default function AddLessonButton({
   }
 
   return (
-    <Button type="button" variant="chip" loading={isAdding} onClick={handleAdd}>
+    <Button type="button" variant="tonal" loading={isAdding} onClick={handleAdd}>
       <LuPlus aria-hidden="true" />
       Add lesson
     </Button>

@@ -64,7 +64,7 @@ export default function VideoDropZone({ onFilesSelected }: VideoDropZoneProps): 
           <Text textStyle="itemTitle">Drop your videos here</Text>
           <Text textStyle="meta">MP4, MOV or WebM</Text>
         </Stack>
-        <Button type="button" variant="chip" onClick={handleSelectClick}>
+        <Button type="button" variant="tonal" onClick={handleSelectClick}>
           <LuFolderOpen aria-hidden="true" />
           Select Videos
         </Button>

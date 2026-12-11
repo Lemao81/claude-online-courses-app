@@ -1,34 +1,31 @@
 import { defineRecipe, type SystemStyleObject } from '@chakra-ui/react'
 
-const chipStyles: SystemStyleObject = {
+const tonalStyles: SystemStyleObject = {
   h: 'auto',
-  minH: '0',
-  rounded: 'full',
-  borderWidth: '1px',
-  borderColor: 'colorPalette.muted',
-  bg: 'colorPalette.subtle',
-  px: '3',
+  minH: '2.25rem',
+  rounded: 'control',
+  bg: 'bg.muted',
+  px: '3.5',
   py: '1.5',
   fontSize: 'sm',
   fontWeight: 'semibold',
-  color: 'colorPalette.fg',
-  boxShadow: 'chip',
-  transition: 'all 0.15s ease',
-  _hover: { transform: 'translateY(-2px)' },
+  color: 'fg',
+  _hover: { bg: 'bg.emphasized' },
 }
 
-const raisedStyles: SystemStyleObject = {
+const controlStyles: SystemStyleObject = {
   h: 'auto',
-  minH: '0',
+  minH: '2.6875rem',
   rounded: 'control',
   borderWidth: '1px',
-  px: '1rem',
-  py: '0.72rem',
+  px: '1.0625rem',
+  py: '0.375rem',
   textStyle: 'control',
-  fontWeight: 'bold',
-  transition: 'all 0.15s ease',
-  _hover: { transform: 'translateY(-1px)' },
-  _disabled: { cursor: 'not-allowed', opacity: '0.55', transform: 'none' },
+}
+
+const disabledStyles: SystemStyleObject = {
+  cursor: 'not-allowed',
+  opacity: '1',
 }
 
 export const buttonRecipe = defineRecipe({
@@ -38,21 +35,35 @@ export const buttonRecipe = defineRecipe({
   variants: {
     variant: {
       primary: {
-        ...raisedStyles,
-        borderColor: 'colorPalette.border',
-        bg: 'colorPalette.muted',
-        color: 'colorPalette.fg',
-        _hover: { transform: 'translateY(-1px)', bg: 'colorPalette.emphasized' },
+        ...controlStyles,
+        borderColor: 'transparent',
+        bg: 'colorPalette.solid',
+        color: 'colorPalette.contrast',
+        boxShadow: 'raised',
+        _hover: { bg: 'colorPalette.hover', boxShadow: 'lifted' },
+        _disabled: {
+          ...disabledStyles,
+          bg: 'bg.emphasized',
+          color: 'fg.subtle',
+          boxShadow: 'none',
+        },
       },
       secondary: {
-        ...raisedStyles,
-        borderColor: 'colorPalette.muted',
+        ...controlStyles,
+        borderColor: 'colorPalette.fg/50',
         color: 'colorPalette.fg',
-        _hover: { transform: 'translateY(-1px)', bg: 'colorPalette.subtle' },
+        _hover: { borderColor: 'colorPalette.fg', bg: 'accent.subtle' },
+        _disabled: {
+          ...disabledStyles,
+          borderColor: 'border',
+          bg: 'transparent',
+          color: 'fg.subtle',
+        },
       },
-      chip: chipStyles,
-      chipRound: {
-        ...chipStyles,
+      tonal: tonalStyles,
+      tonalIcon: {
+        ...tonalStyles,
+        rounded: 'full',
         w: '9',
         h: '9',
         minW: '9',
@@ -60,20 +71,15 @@ export const buttonRecipe = defineRecipe({
         py: '0',
         _icon: { width: '5', height: '5' },
       },
-      chipIcon: {
-        ...chipStyles,
-        px: '2',
-        py: '2',
-      },
       quiet: {
-        color: 'colorPalette.fg',
-        _hover: { bg: 'colorPalette.subtle' },
+        color: 'fg.muted',
+        _hover: { bg: 'bg.muted', color: 'fg' },
       },
       grip: {
-        color: 'fg.muted',
+        color: 'fg.subtle',
         cursor: 'grab',
         touchAction: 'none',
-        _hover: { bg: 'colorPalette.subtle', color: 'colorPalette.fg' },
+        _hover: { bg: 'bg.muted', color: 'fg' },
         _active: { cursor: 'grabbing' },
       },
     },

@@ -3,7 +3,7 @@ import { defineRecipe, type SystemStyleObject } from '@chakra-ui/react'
 const statusStyles: SystemStyleObject = {
   flexShrink: '0',
   rounded: 'full',
-  borderWidth: '1px',
+  fontWeight: 'semibold',
   textTransform: 'capitalize',
 }
 
@@ -12,22 +12,29 @@ export const badgeRecipe = defineRecipe({
     variant: {
       draft: {
         ...statusStyles,
-        borderColor: 'border',
-        bg: 'bg.panel',
-        color: 'fg.muted',
+        bg: 'warning.solid',
+        color: 'warning.contrast',
       },
       published: {
         ...statusStyles,
-        borderColor: 'border.accent',
-        bg: 'accent.muted',
-        color: 'fg',
+        bg: 'success.solid',
+        color: 'success.contrast',
       },
       archived: {
         ...statusStyles,
-        borderColor: 'danger.muted',
-        bg: 'bg.error',
+        bg: 'bg.emphasized',
         color: 'fg.muted',
       },
     },
+    size: {
+      md: {
+        minH: '1.75rem',
+        px: '3',
+        textStyle: 'sm',
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'md',
   },
 })

@@ -68,6 +68,9 @@ export default function CoursePublishControls({
         <Button
           type="button"
           variant={isDraft ? 'primary' : 'secondary'}
+          minH="2.25rem"
+          px="3.5"
+          py="1"
           loading={isChanging}
           onClick={handleStatusChange}
         >

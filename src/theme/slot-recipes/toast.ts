@@ -4,6 +4,7 @@ export const toastSlotRecipe = defineSlotRecipe({
   slots: ['root', 'title', 'description', 'indicator', 'closeTrigger', 'actionTrigger'],
   base: {
     root: {
+      rounded: 'card',
       '&[data-type=success]': {
         bg: 'success.solid',
         color: 'success.contrast',

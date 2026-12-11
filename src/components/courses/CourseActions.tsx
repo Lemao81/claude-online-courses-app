@@ -24,7 +24,7 @@ export default function CourseActions({ course }: CourseActionsProps): React.JSX
   return (
     <Flex gap="2">
       <Tooltip content={isArchived ? 'View' : 'Edit'} showArrow>
-        <Button asChild variant="chipIcon">
+        <Button asChild variant="tonalIcon">
           <RouterLink
             to="/editcourse/$courseId"
             params={{ courseId: String(course.id) }}
@@ -37,7 +37,7 @@ export default function CourseActions({ course }: CourseActionsProps): React.JSX
       {course.status === 'draft' && (
         <Tooltip content="Delete" showArrow>
           <Button
-            variant="chipIcon"
+            variant="tonalIcon"
             aria-label="Delete course"
             onClick={() => setIsDeleteOpen(true)}
           >

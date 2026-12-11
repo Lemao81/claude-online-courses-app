@@ -43,7 +43,7 @@ export default function AddChapterButton({
   return (
     <Button
       type="button"
-      variant="chip"
+      variant="tonal"
       alignSelf="flex-start"
       loading={isAdding}
       onClick={handleAdd}
