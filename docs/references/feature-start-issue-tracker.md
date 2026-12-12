@@ -1,10 +1,12 @@
 # Starting a feature
 
-A feature moves through three stages, each a hand-off: the user types the stage's command, the agent works that stage alone (its own questions, its own files), and once the stage is done the agent ends its turn by naming the next stage's command for the user to type. The user's approval of a stage's result ends that stage; the next one starts only from the user's command.
+A feature moves through four stages. Stages 1 to 3 are user-invoked skills: only the user's typed command starts one. Stage 4 follows stage 3 in the same run. Stages 1, 2 and 4 end in a **hand-off**: the agent ends its turn by naming the next command for the user to type. A feature asked for in plain words starts with the hand-off to `/grill-with-docs`.
 
-1. `/grill-with-docs <idea>`: answer the numbered question rounds until every decision is settled; in an Expo project, these include asking for the **upgrade path**: migrate or guard an older install's state, or assume a fresh install. Resolved terms go into `GLOSSARY.md`, decisions that are hard to reverse into `docs/adr/`. Done when the user confirms the shared understanding.
-2. `/to-spec`: confirm the proposed test seams; the conversation becomes `.scratch/NNN-<feature>/spec.md`. Done when `spec.md` is written.
-3. `/to-tickets`: approve the tracer-bullet breakdown; it becomes one issue file per ticket with its blockers, and `plan.md` is written alongside. Done when the issue files and `plan.md` are written.
+1. `/grill-with-docs <idea>`: answer the numbered question rounds until every decision is settled; in an Expo project, these include asking for the **upgrade path**: migrate or guard an older install's state, or assume a fresh install. Resolved terms go into `GLOSSARY.md`, decisions that are hard to reverse into `docs/adr/`. Once the frontier is empty, ask the user to confirm the shared understanding. Done when they confirm. Hand-off: `/to-spec`.
+2. `/to-spec`: confirm the proposed test seams; the conversation becomes `.scratch/NNN-<feature>/spec.md`. Done when `spec.md` is written. Hand-off: `/to-tickets`.
+3. `/to-tickets`: approve the tracer-bullet breakdown; it becomes one issue file per ticket with its blockers. Done when the issue files are written. Continue with stage 4.
+4. **Plan**: add `## Steps` to each issue and write `plan.md` (format below). Done when `plan.md` lists every issue's steps. Hand-off: "move on with the plan".
+
 Each stage is committed only when the user says so.
 
 # Issue tracker
