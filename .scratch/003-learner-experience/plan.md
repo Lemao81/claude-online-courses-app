@@ -4,7 +4,7 @@ Spec: [spec.md](spec.md)
 
 ## [01 Public catalog of all courses](issues/01-public-catalog.md)
 
-- [ ] 1.1 Add test builders for a published course with ready-video lessons
+- [x] 1.1 Add test builders for a published course with ready-video lessons
 - [ ] 1.2 List all published courses newest first on the catalog page
 - [ ] 1.3 Show the hero and the newest courses on the landing page
 
@@ -87,5 +87,4 @@ Spec: [spec.md](spec.md)
 
 ## Open decisions (ask the user before starting)
 
-- 01 Public catalog of all courses: the landing page hero's wording, and whether it carries an image.
 - 07 Bookmarks and the Shelf: whether bookmark and shelve live as icon buttons on each overview card or in a per-card overflow menu.

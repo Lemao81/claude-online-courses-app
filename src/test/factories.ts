@@ -8,6 +8,12 @@ type ChapterValues = Pick<Chapter, 'courseId'> & Partial<typeof chapters.$inferI
 
 type LessonValues = Pick<Lesson, 'courseId'> & Partial<typeof lessons.$inferInsert>
 
+type PublishedCourseValues = Omit<CourseValues, 'status'> & {
+  lessons?: Partial<typeof lessons.$inferInsert>[]
+}
+
+type PublishedCourse = Course & { lessons: Lesson[] }
+
 type AssetValues = Pick<Asset, 'ownerId'> & Partial<typeof assets.$inferInsert>
 
 type EnrollmentValues = Pick<Enrollment, 'courseId'> & Partial<typeof enrollments.$inferInsert>
@@ -68,6 +74,40 @@ export async function insertAsset(database: Database, values: AssetValues): Prom
     .returning()
 
   return asset
+}
+
+export async function insertPublishedCourse(
+  database: Database,
+  { lessons: lessonValues = [{}], ...courseValues }: PublishedCourseValues = {},
+): Promise<PublishedCourse> {
+  const timedLessons = lessonValues.map((v) => ({ durationSec: 60, ...v }))
+
+  const course = await insertCourse(database, {
+    durationSec: timedLessons.reduce((t, { durationSec }) => t + durationSec, 0),
+    ...courseValues,
+    status: 'published',
+  })
+
+  const courseLessons: Lesson[] = []
+
+  for (const [position, values] of timedLessons.entries()) {
+    const video = await insertAsset(database, {
+      ownerId: course.authorId,
+      status: 'ready',
+      durationSec: values.durationSec,
+    })
+
+    courseLessons.push(
+      await insertLesson(database, {
+        position,
+        ...values,
+        courseId: course.id,
+        videoAssetId: video.id,
+      }),
+    )
+  }
+
+  return { ...course, lessons: courseLessons }
 }
 
 export async function insertEnrollment(

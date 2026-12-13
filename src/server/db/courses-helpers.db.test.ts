@@ -16,6 +16,7 @@ import {
   insertCourse,
   insertEnrollment,
   insertLesson,
+  insertPublishedCourse,
   insertUser,
 } from '@/test/factories'
 import type { AssetStatus, Course, CourseStatus } from '@/types'
@@ -42,10 +43,6 @@ async function insertVideoLesson(
   const video = await insertAsset(tx, { ownerId: course.authorId, status })
 
   await insertLesson(tx, { courseId: course.id, chapterId, videoAssetId: video.id })
-}
-
-async function insertPublishedCourse(tx: Transaction): Promise<Course> {
-  return insertCourse(tx, { status: 'published', publishedAt: new Date('2026-01-01') })
 }
 
 describe('removeCourse', () => {
@@ -279,8 +276,6 @@ describe('setCoursePublished', () => {
   it('rejects a published course', () =>
     withRollback(async (tx) => {
       const published = await insertPublishedCourse(tx)
-
-      await insertVideoLesson(tx, published)
 
       await expect(setCoursePublished(tx, published.id)).rejects.toThrow(
         'Only a draft course can be published',

@@ -1,4 +1,10 @@
-import { insertAsset, insertCourse, insertLesson, insertUser } from '@/test/factories'
+import {
+  insertAsset,
+  insertCourse,
+  insertLesson,
+  insertPublishedCourse,
+  insertUser,
+} from '@/test/factories'
 import { e2eUserId, e2eUsers } from '../e2e-users'
 import { expect, test } from '../fixtures'
 
@@ -75,9 +81,7 @@ test('publish', async ({ page, database }) => {
 
 test('unpublish', async ({ page, database }) => {
   const authorId = await insertUser(database, e2eUserId('author'))
-  const course = await insertCourse(database, { authorId, status: 'published' })
-  const video = await insertAsset(database, { ownerId: authorId, status: 'ready' })
-  await insertLesson(database, { courseId: course.id, title: 'Intro', videoAssetId: video.id })
+  const course = await insertPublishedCourse(database, { authorId })
 
   await page.goto(`/editcourse/${course.id}`)
   await expect(page.getByText('published', { exact: true })).toBeVisible()
