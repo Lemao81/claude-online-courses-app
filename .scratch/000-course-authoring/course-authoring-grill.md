@@ -1,8 +1,8 @@
 # Course Authoring — Design Session
 
-A design interview about the **authoring** half of the app. The tree is closed: every branch below is settled, confirmed as a shared understanding. The build is tracked commit by commit in [`course-authoring-plan.md`](course-authoring-plan.md).
+A design interview about the **authoring** half of the app. The tree is closed: every branch below is settled, confirmed as a shared understanding. The build is tracked commit by commit in [`plan.md`](plan.md).
 
-Vocabulary settled here lives in [`GLOSSARY.md`](../../GLOSSARY.md), not in this file.
+Vocabulary settled here lives in [`../../GLOSSARY.md`](../../GLOSSARY.md), not in this file.
 
 Session date: 2026-09-16.
 
@@ -74,7 +74,7 @@ Session date: 2026-09-16.
 
 ### Documentation
 
-26. **The two-zone ADR is accepted** (Settled 4–5), and written at [`docs/adr/0001-two-zone-course-outline.md`](../adr/0001-two-zone-course-outline.md).
+26. **The two-zone ADR is accepted** (Settled 4–5), and written at [`../../docs/adr/0001-two-zone-course-outline.md`](../../docs/adr/0001-two-zone-course-outline.md).
 
 ## Out of scope
 
