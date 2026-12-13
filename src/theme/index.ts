@@ -158,10 +158,10 @@ export const themeConfig = defineConfig({
     semanticTokens: {
       colors: {
         fg: {
-          DEFAULT: { value: { _light: '{colors.ink/87}', _dark: '{colors.white/87}' } },
-          muted: { value: { _light: '{colors.ink/75}', _dark: '{colors.white/70}' } },
-          subtle: { value: { _light: '{colors.ink/54}', _dark: '{colors.white/50}' } },
-          inverted: { value: { _light: '{colors.neutral.100}', _dark: '{colors.ink}' } },
+          DEFAULT: { value: { _light: '{colors.black/90}', _dark: '{colors.white/90}' } },
+          muted: { value: { _light: '{colors.black/70}', _dark: '{colors.white/70}' } },
+          subtle: { value: { _light: '{colors.black/40}', _dark: '{colors.white/40}' } },
+          inverted: { value: { _light: '{colors.white/90}', _dark: '{colors.black/90}' } },
           success: { value: '{colors.success.fg}' },
           error: { value: '{colors.danger.fg}' },
         },
