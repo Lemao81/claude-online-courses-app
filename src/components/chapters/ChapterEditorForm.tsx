@@ -67,6 +67,7 @@ export default function ChapterEditorForm({
                 <Field.RequiredIndicator />
               </Field.Label>
               <Input
+                variant="filled"
                 ref={titleRef}
                 name={field.name}
                 value={field.state.value}
@@ -93,6 +94,7 @@ export default function ChapterEditorForm({
             <Field.Root>
               <Field.Label>Description</Field.Label>
               <Textarea
+                variant="filled"
                 name={field.name}
                 rows={4}
                 value={field.state.value}

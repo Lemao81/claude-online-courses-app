@@ -54,6 +54,7 @@ export default function NewCourseForm({
                 <Field.RequiredIndicator />
               </Field.Label>
               <Input
+                variant="filled"
                 name={field.name}
                 value={field.state.value}
                 onBlur={field.handleBlur}
@@ -70,6 +71,7 @@ export default function NewCourseForm({
                 <Field.RequiredIndicator />
               </Field.Label>
               <Input
+                variant="filled"
                 name={field.name}
                 value={field.state.value}
                 onBlur={field.handleBlur}
@@ -83,6 +85,7 @@ export default function NewCourseForm({
             <Field.Root>
               <Field.Label>Description</Field.Label>
               <Textarea
+                variant="filled"
                 name={field.name}
                 rows={4}
                 value={field.state.value}
