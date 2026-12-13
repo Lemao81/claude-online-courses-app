@@ -100,11 +100,11 @@ Give the author one page per course that holds everything: its details, its cour
 - The rules are functions that take the database or a transaction, so tests call them without signing in. They run against a throwaway Postgres container, migrated once per run, with each test inside a transaction that is rolled back.
 - The upload completion steps for thumbnails and videos run against a throwaway storage container as well.
 - Pure rules, such as readiness, moving a lesson within the outline and comparing id sets, have unit tests without a database.
-- There are no component tests. The flows through the browser were covered later by [001 Playwright end-to-end tests](../001-playwright-e2e/spec.md).
+- There are no component tests. The flows through the browser were covered later by [002 Playwright end-to-end tests](../002-playwright-e2e/spec.md).
 
 ## Out of Scope
 
-- Everything learner-facing: the catalog, the public course page, the player, progress, reviews, tags and search. These followed in [002 Learner experience](../002-learner-experience/spec.md).
+- Everything learner-facing: the catalog, the public course page, the player, progress, reviews, tags and search. These followed in [003 Learner experience](../003-learner-experience/spec.md).
 - The toggle for preview lessons (`isFreePreview`). It was deferred, not dropped, until there is a learner experience to preview into.
 - Payments. An enrollment is an access grant, and payments come later as a record of their own.
 - Currencies other than USD.
