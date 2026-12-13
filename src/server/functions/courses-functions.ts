@@ -19,7 +19,7 @@ import { validateInput } from '@/server/functions/validation-helpers'
 import { enqueueAssetDeletion } from '@/server/jobs/assets-jobs'
 import { createDownloadUrl } from '@/server/storage/operations'
 import type { Transaction } from '@/server/types'
-import type { Course, CourseOutline } from '@/types'
+import type { Asset, CatalogCourse, Course, CourseOutline } from '@/types'
 
 const courseIdSchema = z.number().int('Course id is required')
 
@@ -37,6 +37,43 @@ async function ensureAuthor(userId: string): Promise<void> {
     .values(await fetchUserValues(userId))
     .onConflictDoNothing()
 }
+
+async function createThumbnailUrl(
+  thumbnail: Pick<Asset, 'bucket' | 'objectName'> | null,
+): Promise<string | null> {
+  return thumbnail
+    ? createDownloadUrl(thumbnail.bucket, thumbnail.objectName, imageDownloadUrlExpirySec)
+    : null
+}
+
+export const getCatalogCourses = createServerFn({
+  method: 'GET',
+}).handler(async (): Promise<CatalogCourse[]> => {
+  const publishedCourses = await db.query.courses.findMany({
+    where: eq(courses.status, 'published'),
+    orderBy: [desc(courses.publishedAt), desc(courses.id)],
+    columns: {
+      id: true,
+      title: true,
+      subtitle: true,
+      price: true,
+      rating: true,
+      ratingCount: true,
+      durationSec: true,
+    },
+    with: {
+      author: { columns: { firstName: true, lastName: true } },
+      thumbnail: { columns: { bucket: true, objectName: true } },
+    },
+  })
+
+  return Promise.all(
+    publishedCourses.map(async ({ thumbnail, ...course }) => ({
+      ...course,
+      thumbnailUrl: await createThumbnailUrl(thumbnail),
+    })),
+  )
+})
 
 export const getAuthoredCourseOutline = createServerFn({
   method: 'GET',
@@ -59,11 +96,12 @@ export const getAuthoredCourseOutline = createServerFn({
     }
 
     const { thumbnail, ...outline } = course
-    const thumbnailUrl = thumbnail
-      ? await createDownloadUrl(thumbnail.bucket, thumbnail.objectName, imageDownloadUrlExpirySec)
-      : null
 
-    return { ...outline, ...(await selectOutlineLessons(db, data)), thumbnailUrl }
+    return {
+      ...outline,
+      ...(await selectOutlineLessons(db, data)),
+      thumbnailUrl: await createThumbnailUrl(thumbnail),
+    }
   })
 
 export const getAuthoredCourses = createServerFn({

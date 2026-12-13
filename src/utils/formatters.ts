@@ -1,3 +1,5 @@
+import type { User } from '@/types'
+
 const sizeUnits = ['B', 'KB', 'MB', 'GB']
 const priceFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
@@ -47,4 +49,11 @@ export function formatRating(rating: string | null, ratingCount: number): string
 
 export function formatDate(date: Date): string {
   return dateFormat.format(date)
+}
+
+export function formatAuthorName({
+  firstName,
+  lastName,
+}: Pick<User, 'firstName' | 'lastName'>): string {
+  return [firstName, lastName].filter(Boolean).join(' ') || 'Unknown author'
 }

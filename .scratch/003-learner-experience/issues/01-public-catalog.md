@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] The catalog lists all published courses, newest publish time first, and no draft or archived course
-- [ ] The catalog works signed out and signed in
-- [ ] Each card shows thumbnail, title, subtitle, author, rating, duration and price
+- [x] The catalog lists all published courses, newest publish time first, and no draft or archived course
+- [x] The catalog works signed out and signed in
+- [x] Each card shows thumbnail, title, subtitle, author, rating, duration and price
 - [ ] The signed-out landing page shows a hero, the newest published courses and a "See all" link to the catalog
 - [x] End-to-end and DB test builders create a published course with ready-video lessons in one call
 - [ ] A Playwright spec covers the catalog and landing page signed out

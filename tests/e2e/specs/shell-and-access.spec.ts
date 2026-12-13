@@ -65,7 +65,7 @@ test.describe('signed in', () => {
 
     await sidebar.getByRole('link', { name: 'Courses', exact: true }).click()
     await expect(page).toHaveURL('/courses')
-    await expect(page.getByText('Courses coming soon.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Courses', exact: true })).toBeVisible()
 
     await sidebar.getByRole('link', { name: 'My Courses' }).click()
     await expect(page).toHaveURL('/mycourses')
@@ -86,6 +86,6 @@ test.describe('other user', () => {
     await page.goto(`/editcourse/${course.id}`)
 
     await expect(page).toHaveURL('/courses')
-    await expect(page.getByText('Courses coming soon.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Courses', exact: true })).toBeVisible()
   })
 })

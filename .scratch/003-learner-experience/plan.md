@@ -5,7 +5,7 @@ Spec: [spec.md](spec.md)
 ## [01 Public catalog of all courses](issues/01-public-catalog.md)
 
 - [x] 1.1 Add test builders for a published course with ready-video lessons
-- [ ] 1.2 List all published courses newest first on the catalog page
+- [x] 1.2 List all published courses newest first on the catalog page
 - [ ] 1.3 Show the hero and the newest courses on the landing page
 
 ## [02 Public course page](issues/02-course-page.md)

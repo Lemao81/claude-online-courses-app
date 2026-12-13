@@ -4,7 +4,9 @@ import type {
   ReactFormExtendedApi,
 } from '@tanstack/react-form'
 import type { QueryClient } from '@tanstack/react-query'
-import type { assets, chapters, courses, enrollments, lessons } from '@/server/db/schema'
+import type { assets, chapters, courses, enrollments, lessons, users } from '@/server/db/schema'
+
+export type User = typeof users.$inferSelect
 
 export type Course = typeof courses.$inferSelect
 
@@ -29,6 +31,14 @@ export type ChapterWithLessons = Chapter & { lessons: LessonVideo[] }
 export type CourseOutline = Course & {
   lessons: LessonVideo[]
   chapters: ChapterWithLessons[]
+  thumbnailUrl: string | null
+}
+
+export type CatalogCourse = Pick<
+  Course,
+  'id' | 'title' | 'subtitle' | 'price' | 'rating' | 'ratingCount' | 'durationSec'
+> & {
+  author: Pick<User, 'firstName' | 'lastName'>
   thumbnailUrl: string | null
 }
 

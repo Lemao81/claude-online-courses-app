@@ -1,5 +1,5 @@
 import { assets, chapters, courses, enrollments, lessons, users } from '@/server/db/schema'
-import type { Database } from '@/server/types'
+import type { Database, UserValues } from '@/server/types'
 import type { Asset, Chapter, Course, Enrollment, Lesson } from '@/types'
 
 type CourseValues = Partial<typeof courses.$inferInsert>
@@ -21,8 +21,12 @@ type EnrollmentValues = Pick<Enrollment, 'courseId'> & Partial<typeof enrollment
 export async function insertUser(
   database: Database,
   id = `user_${crypto.randomUUID()}`,
+  values: Partial<UserValues> = {},
 ): Promise<string> {
-  const [user] = await database.insert(users).values({ id }).returning({ id: users.id })
+  const [user] = await database
+    .insert(users)
+    .values({ ...values, id })
+    .returning({ id: users.id })
 
   return user.id
 }
