@@ -9,13 +9,17 @@
       "sourceType": "github"
     },
     "chakra-ui-builder": {
-      "computedHash": "",
+      "commit": "293136e2a890547e88bb65cf7b3edac71842dd07",
+      "computedHash": "9d421a904d87b1713f0ffe82ac8c000a89c92407f5aab8d8c938357ebc1e125b",
+      "installMode": "copy",
       "skillPath": "skills/chakra-ui-builder/SKILL.md",
       "source": "chakra-ui/chakra-ui",
       "sourceType": "github"
     },
     "chakra-ui-refactor": {
-      "computedHash": "",
+      "commit": "293136e2a890547e88bb65cf7b3edac71842dd07",
+      "computedHash": "9f77f49bcca20bbe25d73bc0dac1ba002e32c1f8c39499d949dfd25c0dc89d1c",
+      "installMode": "copy",
       "skillPath": "skills/chakra-ui-refactor/SKILL.md",
       "source": "chakra-ui/chakra-ui",
       "sourceType": "github"
@@ -29,7 +33,9 @@
       "sourceType": "github"
     },
     "commit-messages": {
-      "computedHash": "",
+      "commit": "eefcc9aeccbaaf4764057a8631c7804555387011",
+      "computedHash": "7501b7073edb79f3cef8e320e0f748900f08594ea8ec6bc1c284435edcff11cd",
+      "installMode": "copy",
       "skillPath": "skills/commit-messages/SKILL.md",
       "source": "https://gitlab.com/gitlab-org/ai/skills.git",
       "sourceType": "gitlab",
