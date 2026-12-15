@@ -12,8 +12,8 @@ export const toastSlotRecipe = defineSlotRecipe({
         '--toast-border-color': '{currentColor/40}',
       },
       '&[data-type=error]': {
-        bg: 'danger.solid',
-        color: 'danger.contrast',
+        bg: 'error.solid',
+        color: 'error.contrast',
         '--toast-trigger-bg': '{currentColor/10}',
         '--toast-border-color': '{currentColor/40}',
       },

@@ -29,9 +29,6 @@ const disabledStyles: SystemStyleObject = {
 }
 
 export const buttonRecipe = defineRecipe({
-  base: {
-    colorPalette: 'brand',
-  },
   variants: {
     variant: {
       primary: {
@@ -40,7 +37,7 @@ export const buttonRecipe = defineRecipe({
         bg: 'colorPalette.solid',
         color: 'colorPalette.contrast',
         boxShadow: 'raised',
-        _hover: { bg: 'colorPalette.hover', boxShadow: 'lifted' },
+        _hover: { bg: 'colorPalette.solid/90', boxShadow: 'lifted' },
         _disabled: {
           ...disabledStyles,
           bg: 'bg.emphasized',
