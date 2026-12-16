@@ -24,7 +24,7 @@
     "bm:fix": "biome check --write",
     "_empty:ci-results": "node -e \"require('node:fs').rmSync('test-results/ci', { recursive: true, force: true })\"",
     "_gh:ci-run-id": "gh run list -w ci.yml -s failure -L 1 --json databaseId -q '.[0].databaseId'",
-    "gh:ci-results": "pnpm _empty:ci-results && gh run download $(pnpm -s _gh:ci-run-id) -n playwright-traces -D test-results/ci",
+    "gh:ci-pw-results": "pnpm _empty:ci-results && gh run download $(pnpm -s _gh:ci-run-id) -n playwright-traces -D test-results/ci",
     "docker:up": "docker compose --env-file .env.local up -d",
     "docker:down": "docker compose --env-file .env.local down",
     "docker:build": "docker compose --env-file .env.local build",
